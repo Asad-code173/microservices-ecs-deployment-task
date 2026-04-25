@@ -5,8 +5,9 @@ aws configure
 ## Step 0: Assign CLI Variables for Reusibilty
 $Region = "us-east-1"
 $ProjectName = "ecs-commerce-demo"
+$AccountId = (aws sts get-caller-identity --query Account --output text)
 $Tag = "v1"
-$Bucket_Name = "ecs-commerce-demo-terraform-state-bucket"
+$Bucket_Name = "ecs-commerce-demo-terraform-state-bucket-$AccountId"
 
 ## Step 1: Create State Bucket for Terraform State Management
 
